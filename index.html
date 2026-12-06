@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Óscar Parra | Portfolio</title>
 <meta name="description" content="Discover the portfolio of Óscar Parra, Film Director &amp; Generative AI, specialized in advertising, branded content and AI projects.">
-<link rel="stylesheet" href="style.css?v=147">
+<link rel="stylesheet" href="style.css?v=148">
 <script>
 /* Móvil — pantalla de inicio: primero solo el banner en el centro; al deslizar hacia arriba (o tocar) el banner sube, aparece la barra y todo lo demás.
    Para quitarlo: borrar este bloque, el <div class="splash-hint"> del final y el bloque "CAMBIOS 111" de style.css. */
@@ -49,6 +49,7 @@
           <li class="nav-work">
             <a class="nav-work-link" href="index.html#work" aria-haspopup="true" aria-expanded="false">Work</a>
             <div class="nav-sub"><div class="nav-sub-in">
+              <!-- OCULTO (c148): <a href="work/mismo-plan.html">Mismo Plan</a> -->
               <a href="work/rewind-hispano.html">Rewind Hispano</a>
               <a href="work/caixabank-wealth-management.html">CaixaBank Convención</a>
               <a href="work/eneryeti.html">Eneryeti</a>
@@ -162,6 +163,19 @@
     </div>
   </section>
   <div class="work-grid">
+
+    <!-- OCULTO (c148): proyecto Mismo Plan (para mostrarlo, quita este comentario y el del menú)
+    <a href="work/mismo-plan.html" class="work-card" data-ai="true" data-autovideo="videos/mismo-plan.mp4">
+      <div class="work-thumb-media">
+        <img src="img/mismo-plan-thumb.webp" alt="Mismo Plan">
+      </div>
+      <div class="work-overlay">
+        <div>
+          <p class="tag">Mismo Plan · 2026</p>
+        </div>
+      </div>
+    </a>
+    -->
 
     <a href="work/rewind-hispano.html" class="work-card" data-autovideo="videos/rewind-hispano.mp4">
       <div class="work-thumb-media">
@@ -316,7 +330,7 @@
     <p>© 2026 ÓSCAR PARRA</p>
     <p class="ft-legal">The projects shown belong to their respective clients and production companies.</p>
   </div>
-  <span class="ft-ver" id="verTag" data-v="147" aria-hidden="true">v1.4.7</span>
+  <span class="ft-ver" id="verTag" data-v="148" aria-hidden="true">v1.4.8</span>
   <script>(function(){var t=document.getElementById("verTag");if(!t)return;var c=getComputedStyle(document.documentElement).getPropertyValue("--ver").replace(/[^0-9]/g,"");if(c!==t.getAttribute("data-v")){t.textContent+=" · style.css antiguo";t.style.color="#ffe600";}})();</script>
 </footer>
 
