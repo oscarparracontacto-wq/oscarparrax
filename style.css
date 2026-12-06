@@ -2321,4 +2321,7 @@ body.iso-hi .ft-ver{color:rgba(13,12,11,.38);}
   .ab-close i{font-size:15px;}
 }
 
-/* VERSION */:root{--ver:'153';}
+/* ===== CAMBIOS 154: subtítulo del banner ("Film Director & Generative AI") en verde #a3ff12. Para quitarlo, borra este bloque. ===== */
+.hero-tagline{color:#a3ff12;}
+
+/* VERSION */:root{--ver:'154';}
