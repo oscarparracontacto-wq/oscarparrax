@@ -2324,4 +2324,8 @@ body.iso-hi .ft-ver{color:rgba(13,12,11,.38);}
 /* ===== CAMBIOS 154: subtítulo del banner ("Film Director & Generative AI") en verde #a3ff12. Para quitarlo, borra este bloque. ===== */
 .hero-tagline{color:#a3ff12;}
 
-/* VERSION */:root{--ver:'155';}
+/* ===== CAMBIOS 156: página AW27. Motions y stills en formato panorámico (2.35:1) en vez de 16:9. Para quitarlo, borra este bloque. ===== */
+.es-stills.aw-wide figure{aspect-ratio:2.35/1;}
+.es-stills.aw-wide video{width:100%;height:100%;object-fit:cover;display:block;background:#000;}
+.es-stills.aw-motions{margin-bottom:2px;}
+/* VERSION */:root{--ver:'156';}
