@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=156">
+<link rel="stylesheet" href="../style.css?v=157">
 </head>
 <body>
 <header>
@@ -21,10 +21,10 @@
             <a class="nav-work-link" href="../index.html#work" aria-haspopup="true" aria-expanded="false">Work</a>
             <div class="nav-sub"><div class="nav-sub-in">
               <a href="mismo-plan.html">Mismo Plan</a>
-              <a href="aw27.html">AW27</a>
               <a href="rewind-hispano.html">Rewind Hispano</a>
               <a href="caixabank-wealth-management.html">CaixaBank Convención</a>
               <a href="eneryeti.html">Eneryeti</a>
+              <a href="aw27.html">AW27</a>
               <a href="hybrid-case.html">Hybrid Case</a>
               <!-- OCULTO (c144): <a href="virtual-test.html">Virtual Test</a> -->
               <a href="crazy-for-fanta.html">Crazy for Fanta</a>
@@ -69,11 +69,19 @@
 <div class="es-layout">
   <section class="project-video es-video">
     <div class="wrap">
-      <div class="video-frame" id="videoFrame" data-mp4="../videos/aw27.mp4">
-        <button class="video-play" aria-label="Play video">
-          <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>
-          <span>Watch video</span>
-        </button>
+      <!-- Selector de motions (CAMBIOS 157): flechas para pasar de un vídeo a otro, como en Eneryeti; la lista está en data-list -->
+      <div class="video-set aw-set" id="videoSet">
+        <div class="video-frame" id="videoFrame" data-mp4="../videos/aw27.mp4">
+          <button class="video-play" aria-label="Play video">
+            <svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg>
+            <span>Watch video</span>
+          </button>
+        </div>
+        <div class="vs-ctrl" role="group" aria-label="Choose video">
+          <button type="button" class="vs-arrow vs-prev" aria-label="Previous video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="square"/></svg></button>
+          <button type="button" class="vs-arrow vs-next" aria-label="Next video"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="square"/></svg></button>
+          <span class="vs-count" aria-live="polite">1 / 14</span>
+        </div>
       </div>
     </div>
   </section>
@@ -97,31 +105,14 @@
 
     <!-- NAVEGACIÓN ENTRE PROYECTOS -->
     <nav class="project-nav nav-arrows" aria-label="Project navigation">
-      <a class="pnav prev" href="mismo-plan.html" aria-label="Previous project: Mismo Plan">
+      <a class="pnav prev" href="eneryeti.html" aria-label="Previous project: Eneryeti">
         <span class="pnav-arrow">←</span>
       </a>
-      <a class="pnav next" href="rewind-hispano.html" aria-label="Next project: Rewind Hispano">
+      <a class="pnav next" href="hybrid-case.html" aria-label="Next project: Hybrid Case">
         <span class="pnav-arrow">→</span>
       </a>
     </nav>
   </div>
-</section>
-
-<!-- Motions de la campaña (D2B/MOTIONS): 2 columnas, formato 2.33:1, se reproducen solos y sin sonido solo cuando se ven -->
-<section class="es-stills aw-wide aw-motions" aria-label="Motions">
-  <figure><video src="../videos/aw27-snow.mp4" muted loop playsinline preload="none" aria-label="AW27 — Snow"></video></figure>
-  <figure><video src="../videos/aw27-prints.mp4" muted loop playsinline preload="none" aria-label="AW27 — Prints"></video></figure>
-  <figure><video src="../videos/aw27-ski-luxe.mp4" muted loop playsinline preload="none" aria-label="AW27 — Ski Luxe"></video></figure>
-  <figure><video src="../videos/aw27-ski-prints.mp4" muted loop playsinline preload="none" aria-label="AW27 — Ski Prints"></video></figure>
-  <figure><video src="../videos/aw27-textures-1.mp4" muted loop playsinline preload="none" aria-label="AW27 — Textures 1"></video></figure>
-  <figure><video src="../videos/aw27-textures-2.mp4" muted loop playsinline preload="none" aria-label="AW27 — Textures 2"></video></figure>
-  <figure><video src="../videos/aw27-textures-3.mp4" muted loop playsinline preload="none" aria-label="AW27 — Textures 3"></video></figure>
-  <figure><video src="../videos/aw27-textures-4.mp4" muted loop playsinline preload="none" aria-label="AW27 — Textures 4"></video></figure>
-  <figure><video src="../videos/aw27-textures-5.mp4" muted loop playsinline preload="none" aria-label="AW27 — Textures 5"></video></figure>
-  <figure><video src="../videos/aw27-torrek-baffle.mp4" muted loop playsinline preload="none" aria-label="AW27 — Torrek Baffle"></video></figure>
-  <figure><video src="../videos/aw27-every-trail.mp4" muted loop playsinline preload="none" aria-label="AW27 — Every Trail"></video></figure>
-  <figure><video src="../videos/aw27-motion-active.mp4" muted loop playsinline preload="none" aria-label="AW27 — Motion Active"></video></figure>
-  <figure><video src="../videos/aw27-chair-lift.mp4" muted loop playsinline preload="none" aria-label="AW27 — Chair Lift"></video></figure>
 </section>
 
 <!-- Fotogramas (STILLS): 2 columnas, formato 2.36:1 -->
@@ -151,7 +142,7 @@
     <p>© 2026 ÓSCAR PARRA</p>
     <p class="ft-legal">The projects shown belong to their respective clients and production companies.</p>
   </div>
-  <span class="ft-ver" id="verTag" data-v="156" aria-hidden="true">v1.5.6</span>
+  <span class="ft-ver" id="verTag" data-v="157" aria-hidden="true">v1.5.7</span>
   <script>(function(){var t=document.getElementById("verTag");if(!t)return;var c=getComputedStyle(document.documentElement).getPropertyValue("--ver").replace(/[^0-9]/g,"");if(c!==t.getAttribute("data-v")){t.textContent+=" · style.css antiguo";t.style.color="#ffe600";}})();</script>
 </footer>
 
@@ -561,17 +552,29 @@
 </script>
 <script src="../swipe.js?v=123" defer></script>
 <script>
-  // AW27: los motions se cargan y reproducen solo cuando están en pantalla; fuera de ella se pausan.
+  // AW27: las flechas cambian el vídeo del reproductor. El nuevo arranca solo, sin sonido y en bucle (como al entrar).
   (() => {
-    const vids = document.querySelectorAll('.aw-motions video');
-    if (!('IntersectionObserver' in window)) { vids.forEach((v) => { v.preload = 'auto'; v.autoplay = true; }); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        const v = en.target;
-        if (en.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else { v.pause(); }
-      });
-    }, { rootMargin: '200px 0px' });
-    vids.forEach((v) => io.observe(v));
+    const set = document.getElementById('videoSet');
+    if (!set) return;
+    const frame = set.querySelector('.video-frame');
+    const count = set.querySelector('.vs-count');
+    const list = ['aw27', 'aw27-snow', 'aw27-prints', 'aw27-textures-1', 'aw27-textures-2', 'aw27-textures-3', 'aw27-textures-4', 'aw27-textures-5',
+                  'aw27-ski-luxe', 'aw27-ski-prints', 'aw27-torrek-baffle', 'aw27-every-trail', 'aw27-motion-active', 'aw27-chair-lift'];
+    const n = list.length;
+    let cur = 0;
+    function go(i) {
+      if (document.body.classList.contains('video-open')) return;
+      cur = ((i % n) + n) % n;
+      const v = frame.querySelector('video');
+      if (!v) return;
+      frame.classList.remove('is-loaded');
+      v.controls = false; v.loop = true; v.muted = true;
+      v.src = '../videos/' + list[cur] + '.mp4';
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+      count.textContent = (cur + 1) + ' / ' + n;
+    }
+    set.querySelector('.vs-prev').addEventListener('click', (e) => { e.stopPropagation(); go(cur - 1); });
+    set.querySelector('.vs-next').addEventListener('click', (e) => { e.stopPropagation(); go(cur + 1); });
   })();
 </script>
 </body>
