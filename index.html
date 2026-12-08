@@ -7,8 +7,8 @@
 <meta name="description" content="Discover the portfolio of Óscar Parra, Film Director &amp; Generative AI, specialized in advertising, branded content and AI projects.">
 <!-- CAMBIOS 160: fuentes del banner (Syne + Instrument Serif cursiva) -->
 <!-- CAMBIOS 161: nombre en Londrina Solid y subtítulo como pegatina (la línea de arriba de Syne queda por si se vuelve atrás) -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@1&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="style.css?v=168">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@1&family=Londrina+Solid:wght@900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css?v=169">
 <script>
 /* Móvil — pantalla de inicio: primero solo el banner en el centro; al deslizar hacia arriba (o tocar) el banner sube, aparece la barra y todo lo demás.
    Para quitarlo: borrar este bloque, el <div class="splash-hint"> del final y el bloque "CAMBIOS 111" de style.css. */
@@ -389,7 +389,7 @@
     <p>© 2026 ÓSCAR PARRA</p>
     <p class="ft-legal">The projects shown belong to their respective clients and production companies.</p>
   </div>
-  <span class="ft-ver" id="verTag" data-v="168" aria-hidden="true">v1.6.8</span>
+  <span class="ft-ver" id="verTag" data-v="169" aria-hidden="true">v1.6.9</span>
   <script>(function(){var t=document.getElementById("verTag");if(!t)return;var c=getComputedStyle(document.documentElement).getPropertyValue("--ver").replace(/[^0-9]/g,"");if(c!==t.getAttribute("data-v")){t.textContent+=" · style.css antiguo";t.style.color="#ffe600";}})();</script>
 </footer>
 
@@ -1069,8 +1069,10 @@
           '<figure class="ab-photo ab-seq">' +
             '<div class="ab-frame"><img src="img/oscar-about.webp" alt="Óscar Parra" decoding="async">' +
               '<div class="film-grain tv-static"></div><div class="tv-scanlines"></div>' +
+              '<div class="ab-det" aria-hidden="true"><i></i><i></i><i></i><i></i><span>ÓSCAR_PARRA · 99.7%</span><em>ID: DIRECTOR</em></div>' +   // CAMBIOS 175: la IA "reconoce" la cara
               '<i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i></div>' +
             '<figcaption><span>Óscar Parra</span><span class="rec"><b></b>CH 02</span></figcaption>' +
+            '<span class="ab-tag t1" aria-hidden="true">LIVE ACTION ✓</span><span class="ab-tag t2" aria-hidden="true">GEN-AI ✓</span>' +
           '</figure>' +
           '<section class="ab-col ab-right ab-seq">' +
             '<p class="ab-kick">Contact</p>' +
@@ -1084,6 +1086,22 @@
         '</div>' +
         '<button type="button" class="ab-close" aria-label="Close About"><span>Close</span><i aria-hidden="true">×</i></button>';
       return root;
+    }
+
+    // CAMBIOS 175: al abrir, el título y las etiquetas se "descifran": cada letra pasa por caracteres al azar hasta quedarse fija
+    function decode(root) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const GL = '!<>-_/[]{}=+*^?#01ABCDEFXYZ';
+      root.querySelectorAll('.ab-title span, .ab-kick, .ab-rows dt').forEach((el, n) => {
+        const txt = el.textContent, t0 = performance.now() + 250 + n * 110;
+        const step = (now) => {
+          const k = (now - t0) / 900; let out = '';
+          for (let i = 0; i < txt.length; i++) out += (txt[i] === ' ' || k > i / txt.length + .15) ? txt[i] : (k < 0 ? '\u00a0' : GL[(Math.random() * GL.length) | 0]);
+          el.textContent = out;
+          if (k < 1.2) requestAnimationFrame(step); else el.textContent = txt;
+        };
+        requestAnimationFrame(step);
+      });
     }
 
     function openAbout() {
@@ -1124,6 +1142,7 @@
         hero.classList.add('is-about');
         void root.offsetWidth;
         root.classList.add('is-on');
+        decode(root);
         fx = { close };
         document.addEventListener('keydown', onKey);
       }, () => { busy = false; });

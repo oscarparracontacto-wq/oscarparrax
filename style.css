@@ -2546,4 +2546,50 @@ html.hero-off .hero-banner *,html.hero-off .hero-banner *::before,html.hero-off 
 .npc-stand .npc{left:-19px;top:-33px;bottom:auto;width:38px;height:34px;line-height:0;}
 .npc-stand .npc svg{display:block;transform-origin:50% 98%;}
 @media (max-width:760px){ .npc-stand .npc{left:-12px;top:-21px;width:24px;height:22px;} }
-/* VERSION */:root{--ver:'168';}
+/* ===== CAMBIOS 175: About más digital. Título con volumen (como el banner), etiquetas de consola "> ABOUT_", la IA "reconoce" la cara
+   en la foto y el contacto en letra de código. Para quitarlo, borra este bloque y en index.html los trozos marcados CAMBIOS 175. ===== */
+.ab-title{font-family:'Londrina Solid','Archivo Black',sans-serif;font-weight:900;font-size:clamp(34px,3.3vw,58px);line-height:.95;letter-spacing:.01em;
+  text-shadow:1px 1px 0 #8f948c,2px 2px 0 #8f948c,3px 3px 0 #7b8078,4px 4px 0 #6a6f67,5px 5px 0 #5a5f57,6px 7px 10px rgba(0,0,0,.6);}
+.ab-title .acc{color:#a3ff12;text-shadow:1px 1px 0 #6aa60b,2px 2px 0 #5f960a,3px 3px 0 #4d7f06,4px 4px 0 #3f6a04,5px 5px 0 #355a03,6px 7px 10px rgba(0,0,0,.6);}
+.ab-kick{font:700 12px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.12em;}
+.ab-kick::before{content:'> ';opacity:.7;}
+.ab-kick::after{content:'_';animation:abBlink 1s steps(1) infinite;}
+@keyframes abBlink{50%{opacity:0;}}
+/* recuadro de detección fijo sobre la cara; al abrir "engancha" una vez */
+.ab-det{position:absolute;left:29%;top:21%;width:44%;height:41%;z-index:4;pointer-events:none;}
+.ab-det i{position:absolute;width:14px;height:14px;border:2px solid #a3ff12;}
+.ab-det i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;} .ab-det i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;}
+.ab-det i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;} .ab-det i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;}
+.ab-det span{position:absolute;left:-2px;top:-20px;background:#a3ff12;color:#000;font:700 10px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;padding:4px 6px;white-space:nowrap;letter-spacing:.03em;}
+.ab-det em{position:absolute;right:-2px;bottom:-17px;color:#a3ff12;font:700 9px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;font-style:normal;white-space:nowrap;text-shadow:0 0 4px #000;}
+.ab-scr.is-on .ab-det{animation:abLock .5s cubic-bezier(.3,1.4,.5,1) .55s both;}
+@keyframes abLock{0%{opacity:0;scale:1.35;}40%{opacity:1;}100%{opacity:1;scale:1;}}
+.ab-photo{position:relative;}
+.ab-tag{position:absolute;z-index:4;font:700 9px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;color:#000;background:#fff;padding:4px 6px;pointer-events:none;white-space:nowrap;letter-spacing:.03em;}
+.ab-tag::before{content:'';position:absolute;top:50%;width:22px;height:1px;background:#fff;}
+.ab-tag.t1{right:-6px;top:84%;translate:100% 0;} .ab-tag.t1::before{left:-22px;}
+.ab-tag.t2{right:-6px;top:30%;translate:100% 0;} .ab-tag.t2::before{left:-22px;}
+.ab-scr.is-on .ab-tag{animation:abLock .4s ease-out .9s both;}
+.ab-scr.is-on .ab-tag.t2{animation-delay:1.05s;}
+/* contacto en letra de código: etiqueta verde en mayúscula con un punto delante; la fila se enciende en verde al pasar */
+.ab-rows{border-top:1px dashed rgba(163,255,18,.4);}
+.ab-rows > div{border-bottom:1px dashed rgba(255,255,255,.12);padding-left:6px;padding-right:6px;transition:background .15s;}
+.ab-rows dt{font:700 11px/1 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#a3ff12;text-transform:uppercase;}
+.ab-rows dt::before{content:'';display:inline-block;width:5px;height:5px;background:#a3ff12;margin-right:8px;vertical-align:.12em;}
+.ab-rows dd{font:500 13px/1.3 'JetBrains Mono',ui-monospace,Menlo,monospace;}
+.ab-rows > div:hover{background:#a3ff12;}
+.ab-rows > div:hover dt,.ab-rows > div:hover dd,.ab-rows > div:hover dd a{color:#000;}
+.ab-rows > div:hover dt::before{background:#000;}
+@media (max-width:1100px){ .ab-tag{display:none;} }
+@media (max-width:760px){
+  .ab-title{font-size:20px;line-height:1;}
+  .ab-kick{font-size:9.5px;}
+  .ab-det span{font-size:7px;top:-14px;padding:2px 3px;}
+  .ab-det em{display:none;}
+  .ab-det i{width:8px;height:8px;border-width:1.5px;}
+  .ab-rows dt{font-size:9px;}
+  .ab-rows dd{font-size:11px;}
+}
+@media (max-width:359px){ .ab-title{font-size:17px;} }
+@media (prefers-reduced-motion:reduce){ .ab-kick::after{animation:none;} .ab-scr.is-on .ab-det,.ab-scr.is-on .ab-tag{animation:none;} }
+/* VERSION */:root{--ver:'169';}
