@@ -2406,4 +2406,58 @@ body.iso-hi .ft-ver{color:rgba(13,12,11,.38);}
 .npc.falling{position:fixed;left:0;top:0;bottom:auto;z-index:60;pointer-events:none;}
 .npc.respawn{animation:npcRespawn .6s cubic-bezier(.3,1.6,.5,1) both;}
 @keyframes npcRespawn{from{opacity:0;scale:.3;}to{opacity:1;scale:1;}}
-/* VERSION */:root{--ver:'162';}
+/* ===== CAMBIOS 166: NPCs con más vida. Un pelín más pequeños; Magnific anda abajo (sprint y se cansa);
+   Higgsfield se asoma por detrás de la pegatina; Claude se columpia en la O de "Óscar".
+   Para quitarlo, borra este bloque (y vuelve al script de CAMBIOS 165 en index.html). ===== */
+.npc-walk{height:34px;}
+.npc{width:38px;height:34px;}
+.npc.sprint svg,.npc.sprint .npc-leg,.npc.sprint .npc-arm{animation-duration:.12s;}
+.npc.sprint svg{animation-name:npcBobFast;}
+@keyframes npcBobFast{from{translate:0 0;}to{translate:0 -3px;}}
+.npc.tired svg{animation:npcPant .4s ease-in-out infinite alternate;}
+.npc.tired .npc-leg,.npc.tired .npc-arm{animation:none;rotate:0deg;}
+.npc.tired{--lean:1;}
+.npc.tired.flip{--lean:-1;}
+@keyframes npcPant{from{translate:0 1px;rotate:calc(var(--lean) * 8deg);}to{translate:0 3px;rotate:calc(var(--lean) * 13deg);}}
+/* Higgsfield asomándose */
+.npc-peek{position:absolute;overflow:hidden;pointer-events:none;rotate:-1.5deg;}
+.npc-peek .npc{position:absolute;left:0;top:0;bottom:auto;transition:translate .26s cubic-bezier(.3,1.35,.5,1);}
+.npc-peek .npc svg,.npc-peek .npc .npc-leg,.npc-peek .npc .npc-arm{animation:none;}
+.npc-peek .npc svg{transition:rotate .25s ease;}
+.npc-peek .npc.tilt svg{rotate:9deg;}
+.npc-peek .npc.flip.tilt svg{rotate:-9deg;}
+.npc-peek .npc.up .npc-arm-l{rotate:18deg;}
+.npc-peek .npc.up .npc-arm-r{rotate:-18deg;}
+/* Claude columpiándose en la O */
+.npc-swing{position:absolute;left:.2325em;top:.40em;width:0;height:0;pointer-events:none;z-index:1;}
+.npc-swing .npc{position:absolute;left:-.15em;top:-.065em;bottom:auto;width:.30em;height:.272em;}
+.npc-swing .npc{line-height:0;}
+.npc-swing .npc svg{display:block;transform-origin:50% 23.8%;animation:npcSwing 1.7s ease-in-out infinite alternate;}
+.npc-swing .npc-arm-l{animation:none;rotate:115deg;}
+.npc-swing .npc-arm-r{animation:none;rotate:-115deg;}
+.npc-swing .npc-leg-l{animation:npcKick .85s ease-in-out infinite alternate;}
+.npc-swing .npc-leg-r{animation:npcKick .85s ease-in-out infinite alternate-reverse;}
+@keyframes npcSwing{from{rotate:-7deg;}to{rotate:7deg;}}
+@keyframes npcKick{from{rotate:-28deg;}to{rotate:22deg;}}
+@media (max-width:760px){
+  .npc-walk{height:22px;}
+  .npc{width:24px;height:22px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .npc-swing .npc svg,.npc-swing .npc-leg{animation:none;}
+}
+/* ===== CAMBIOS 167: Magnific arriba (apoyado en la pegatina), Higgsfield abajo, Claude sentado en la base de la O.
+   Los tres del mismo tamaño. Para quitarlo, borra este bloque. ===== */
+.npc-peek .npc.up .npc-arm-l{rotate:30deg;}
+.npc-peek .npc.up .npc-arm-r{rotate:-30deg;}
+.npc-peek .npc{transition:translate .3s cubic-bezier(.3,1.3,.5,1);}
+.npc-swing{top:.665em;}
+.npc-swing .npc{left:-19px;top:-23px;width:38px;height:34px;}
+.npc-swing .npc svg{transform-origin:50% 68%;animation:npcSit 2.4s ease-in-out infinite alternate;}
+.npc-swing .npc-arm-l{rotate:83deg;}
+.npc-swing .npc-arm-r{rotate:-83deg;}
+@keyframes npcSit{from{rotate:-3deg;}to{rotate:3deg;}}
+@media (max-width:760px){
+  .npc-swing .npc{left:-12px;top:-15px;width:24px;height:22px;}
+}
+/* VERSION */:root{--ver:'163';}

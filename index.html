@@ -8,7 +8,7 @@
 <!-- CAMBIOS 160: fuentes del banner (Syne + Instrument Serif cursiva) -->
 <!-- CAMBIOS 161: nombre en Londrina Solid y subtítulo como pegatina (la línea de arriba de Syne queda por si se vuelve atrás) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@1&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="style.css?v=162">
+<link rel="stylesheet" href="style.css?v=163">
 <script>
 /* Móvil — pantalla de inicio: primero solo el banner en el centro; al deslizar hacia arriba (o tocar) el banner sube, aparece la barra y todo lo demás.
    Para quitarlo: borrar este bloque, el <div class="splash-hint"> del final y el bloque "CAMBIOS 111" de style.css. */
@@ -370,7 +370,7 @@
     <p>© 2026 ÓSCAR PARRA</p>
     <p class="ft-legal">The projects shown belong to their respective clients and production companies.</p>
   </div>
-  <span class="ft-ver" id="verTag" data-v="162" aria-hidden="true">v1.6.2</span>
+  <span class="ft-ver" id="verTag" data-v="163" aria-hidden="true">v1.6.3</span>
   <script>(function(){var t=document.getElementById("verTag");if(!t)return;var c=getComputedStyle(document.documentElement).getPropertyValue("--ver").replace(/[^0-9]/g,"");if(c!==t.getAttribute("data-v")){t.textContent+=" · style.css antiguo";t.style.color="#ffe600";}})();</script>
 </footer>
 
@@ -1127,45 +1127,94 @@
 <div class="splash-fx" aria-hidden="true"></div>
 <div class="splash-hint" aria-hidden="true"><i></i><span>Swipe up</span></div>
 <script>
-  // CAMBIOS 165 (prueba): los muñecos pasean por el borde de abajo del banner. Cada uno va a su ritmo, a veces se para y se da la vuelta.
+  // CAMBIOS 165/166/167: los muñecos NPC. Higgsfield anda por el borde de abajo (muy de vez en cuando pega un sprint),
+  // Magnific está apoyado en la pegatina y se medio esconde y cambia de sitio, Claude está sentado en la base de la O de "Óscar".
+  // Al hacer scroll y salir el banner de pantalla, se caen al vacío; al volver arriba, reaparecen.
   (() => {
     const box = document.querySelector('.npc-walk');
     if (!box) return;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const npcs = Array.from(box.querySelectorAll('.npc')).map((el, i) => ({
-      el, x: 0.15 + i * 0.3, dir: i % 2 ? -1 : 1, speed: 0.035 + Math.random() * 0.02, pause: 0
-    }));
-    let last = performance.now();
-    function place(n) {
-      const W = box.clientWidth - n.el.offsetWidth;
-      n.el.style.translate = (n.x * W) + 'px 0';
-      n.el.classList.toggle('flip', n.dir < 0);
-    }
-    function tick(now) {
-      const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      npcs.forEach((n) => {
-        if (n.fall) return;
-        if (n.pause > 0) { n.pause -= dt; if (n.pause <= 0) { n.el.classList.remove('idle'); if (Math.random() < 0.5) n.dir *= -1; } }
-        else {
-          n.x += n.dir * n.speed * dt;
-          if (n.x > 1) { n.x = 1; n.dir = -1; } else if (n.x < 0) { n.x = 0; n.dir = 1; }
-          if (Math.random() < dt * 0.12) { n.pause = 1 + Math.random() * 2.5; n.el.classList.add('idle'); }
-        }
-        place(n);
-      });
-      fallTick(dt);
-      requestAnimationFrame(tick);
-    }
-    // Al hacer scroll y salir el banner de pantalla, se caen hacia abajo al vacío. Al volver arriba, reaparecen.
     const banner = box.closest('.hero-banner');
+    const get = (k) => box.querySelector('.npc[data-npc="' + k + '"]');
+    const rnd = (a, b) => a + Math.random() * (b - a);
+
+    // Higgsfield: anda y, muy de vez en cuando, pega un sprint
+    const mag = { el: get('higgsfield'), home: box, x: 0.3, dir: 1, mode: 'walk', t: 0 };
+    // Claude: columpio en la O
+    const cl = { el: get('claude'), home: box };
+    const O = document.querySelector('.hero-title .cs');
+    if (O && cl.el) { const sw = document.createElement('div'); sw.className = 'npc-swing'; O.appendChild(sw); sw.appendChild(cl.el); cl.home = sw; }
+    // Magnific: apoyado en la pegatina; se medio esconde un momento y a veces cambia de sitio
+    const hg = { el: get('magnific'), home: box, mode: 'hidden', t: 0.4, H: 0 };
+    const tag = document.querySelector('.hero-tagline');
+    let peek = null;
+    if (tag && hg.el) { peek = document.createElement('div'); peek.className = 'npc-peek'; tag.parentNode.insertBefore(peek, tag); peek.appendChild(hg.el); hg.home = peek; }
+    const npcs = [mag, cl, hg].filter((n) => n.el);
+
+    function layoutPeek() {
+      if (!peek || hg.fall) return;
+      const h = hg.el.offsetHeight, H = h + 6, tH = tag.offsetHeight;
+      hg.H = H;
+      Object.assign(peek.style, { left: tag.offsetLeft + 'px', top: (tag.offsetTop - H) + 'px', width: tag.offsetWidth + 'px', height: (H + tH * 0.85) + 'px', transformOrigin: '50% ' + (H + tH / 2) + 'px' });
+      if (hg.mode === 'hidden') setPeekY(H + 4, true);
+    }
+    function setPeekY(y, instant) {
+      if (instant) { hg.el.style.transition = 'none'; hg.el.style.translate = '0 ' + y + 'px'; void hg.el.offsetWidth; hg.el.style.transition = ''; }
+      else hg.el.style.translate = '0 ' + y + 'px';
+    }
+    function peekTick(dt) {
+      if (!peek || hg.fall) return;
+      hg.t -= dt;
+      const h = hg.el.offsetHeight, upY = hg.H - h * 0.58, halfY = hg.H - h * 0.22, hidY = hg.H + 4;
+      if (hg.mode === 'up' && Math.random() < dt * 0.35) hg.el.classList.toggle('tilt');
+      if (hg.t > 0) return;
+      if (hg.mode === 'hidden') {                       // sale por un sitio nuevo
+        hg.el.style.left = (rnd(0.06, 0.94) * (peek.clientWidth - hg.el.offsetWidth)) + 'px';
+        hg.el.classList.toggle('flip', Math.random() < 0.5);
+        hg.mode = 'up'; hg.el.classList.add('up'); setPeekY(upY); hg.t = rnd(2.5, 5.5);
+      } else if (hg.mode === 'up') {
+        hg.el.classList.remove('tilt');
+        if (Math.random() < 0.6) { hg.mode = 'half'; setPeekY(halfY); hg.t = rnd(0.35, 0.8); }   // se medio esconde
+        else { hg.mode = 'hidden'; hg.el.classList.remove('up'); setPeekY(hidY); hg.t = rnd(0.3, 0.55); }   // se cambia de sitio
+      } else if (hg.mode === 'half') {
+        hg.mode = 'up'; setPeekY(upY); hg.t = rnd(2, 5);
+      }
+    }
+    function placeMag() {
+      const W = box.clientWidth - mag.el.offsetWidth;
+      mag.el.style.translate = (mag.x * W) + 'px 0';
+      mag.el.classList.toggle('flip', mag.dir < 0);
+    }
+    function magTick(dt) {
+      if (!mag.el || mag.fall) return;
+      const m = mag;
+      if (m.mode === 'walk' || m.mode === 'sprint') {
+        m.x += m.dir * (m.mode === 'sprint' ? 0.22 : 0.04) * dt;
+        if (m.x > 1) { m.x = 1; m.dir = -1; } else if (m.x < 0) { m.x = 0; m.dir = 1; }
+      }
+      m.t -= dt;
+      if (m.mode === 'walk') {
+        m.cool = (m.cool || 0) - dt;
+        if (m.cool <= 0 && Math.random() < dt * 0.06) { m.mode = 'sprint'; m.t = rnd(0.7, 1.1); m.el.classList.add('sprint'); }
+        else if (Math.random() < dt * 0.04) { m.mode = 'idle'; m.t = rnd(1, 2); m.el.classList.add('idle'); }
+      } else if (m.t <= 0) {
+        if (m.mode === 'sprint') m.cool = rnd(14, 24);           // el siguiente sprint tarda en llegar
+        m.el.classList.remove('sprint', 'idle'); m.mode = 'walk';
+        if (Math.random() < 0.3) m.dir *= -1;
+      }
+      placeMag();
+    }
+
+    // Caída al vacío
     let fallen = false;
     function drop() {
       fallen = true;
       npcs.forEach((n, i) => {
         const r = n.el.getBoundingClientRect();
-        n.fall = { x: r.left, y: r.top, vx: (Math.random() - 0.5) * 120, vy: -160 - Math.random() * 120 - i * 30, rot: 0, vr: (Math.random() < 0.5 ? -1 : 1) * (200 + Math.random() * 260) };
+        n.fall = { x: r.left, y: r.top, vx: rnd(-60, 60), vy: -160 - Math.random() * 120 - i * 30, rot: 0, vr: (Math.random() < 0.5 ? -1 : 1) * rnd(200, 460) };
+        n.el.classList.remove('sprint', 'tired', 'up', 'tilt');
         n.el.classList.add('falling', 'idle');
-        n.el.style.width = r.width + 'px'; n.el.style.height = r.height + 'px';
+        n.el.style.cssText = 'width:' + r.width + 'px;height:' + r.height + 'px;transition:none';
         document.body.appendChild(n.el);
       });
     }
@@ -1182,13 +1231,15 @@
       fallen = false;
       npcs.forEach((n) => {
         n.fall = null;
-        n.el.classList.remove('falling', 'idle');
+        n.el.classList.remove('falling', 'idle', 'flip');
         n.el.style.cssText = '';
-        box.appendChild(n.el);
+        n.home.appendChild(n.el);
         n.el.classList.add('respawn');
         setTimeout(() => n.el.classList.remove('respawn'), 700);
-        place(n);
       });
+      mag.mode = 'walk';
+      hg.mode = 'hidden'; hg.t = 0.4; layoutPeek();
+      placeMag();
     }
     function onScroll() {
       if (!banner || reduce) return;
@@ -1196,9 +1247,18 @@
       if (!fallen && b.bottom < 60) drop();
       else if (fallen && b.top > -b.height * 0.25 && npcs.every((n) => !n.fall || n.fall.done)) respawn();
     }
+
+    let last = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      magTick(dt); peekTick(dt); fallTick(dt);
+      requestAnimationFrame(tick);
+    }
+    layoutPeek(); if (mag.el) placeMag();
+    window.addEventListener('resize', () => { layoutPeek(); if (mag.el && !mag.fall) placeMag(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutPeek);
+    if (reduce) { if (mag.el) mag.el.classList.add('idle'); return; }
     window.addEventListener('scroll', onScroll, { passive: true });
-    npcs.forEach(place);
-    if (reduce) { npcs.forEach((n) => n.el.classList.add('idle')); return; }
     requestAnimationFrame(tick);
   })();
 </script>
