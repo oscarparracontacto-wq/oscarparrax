@@ -8,7 +8,7 @@
 <!-- CAMBIOS 160: fuentes del banner (Syne + Instrument Serif cursiva) -->
 <!-- CAMBIOS 161: nombre en Londrina Solid y subtítulo como pegatina (la línea de arriba de Syne queda por si se vuelve atrás) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@1&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="style.css?v=167">
+<link rel="stylesheet" href="style.css?v=168">
 <script>
 /* Móvil — pantalla de inicio: primero solo el banner en el centro; al deslizar hacia arriba (o tocar) el banner sube, aparece la barra y todo lo demás.
    Para quitarlo: borrar este bloque, el <div class="splash-hint"> del final y el bloque "CAMBIOS 111" de style.css. */
@@ -389,7 +389,7 @@
     <p>© 2026 ÓSCAR PARRA</p>
     <p class="ft-legal">The projects shown belong to their respective clients and production companies.</p>
   </div>
-  <span class="ft-ver" id="verTag" data-v="167" aria-hidden="true">v1.6.7</span>
+  <span class="ft-ver" id="verTag" data-v="168" aria-hidden="true">v1.6.8</span>
   <script>(function(){var t=document.getElementById("verTag");if(!t)return;var c=getComputedStyle(document.documentElement).getPropertyValue("--ver").replace(/[^0-9]/g,"");if(c!==t.getAttribute("data-v")){t.textContent+=" · style.css antiguo";t.style.color="#ffe600";}})();</script>
 </footer>
 
@@ -1148,7 +1148,7 @@
 <div class="splash-hint" aria-hidden="true"><i></i><span>Swipe up</span></div>
 <script>
   // CAMBIOS 165-171: los muñecos NPC con animación articulada (caderas, rodillas, hombros y codos movidos por código).
-  // Higgsfield pasea por el borde de abajo, Magnific se agarra a la pegatina y se asoma, Claude está sentado en la O de "Óscar".
+  // Higgsfield está de pie encima de la A final y saluda, Magnific se agarra a la pegatina y se asoma, Claude está sentado en la O de "Óscar".
   // Al hacer scroll y salir el banner de pantalla, se caen al vacío agitando brazos y piernas; al volver arriba, reaparecen.
   (() => {
     const box = document.querySelector('.npc-walk');
@@ -1186,60 +1186,52 @@
       R(r.body, 0); if (r.svg) r.svg.style.translate = '0 0';
     }
 
-    // ---------- Higgsfield: paseo articulado ----------
-    const W = { el: get('higgsfield'), home: box, x: .3, dir: 1, mode: 'walk', t: 0, ph: 0, amp: 0, goal: null, spd: .04, cool: rnd(8, 16), look: 0, hop: 0 };
-    if (W.el) W.r = rig(W.el, 400);
-    function placeW() {
-      const Wd = D.boxW - D.wW;
-      W.el.style.translate = (W.x * Wd) + 'px 0';
-      W.el.classList.toggle('flip', W.dir < 0);
+    // ---------- Higgsfield (CAMBIOS 174): de pie encima de la A final de "Parra". Saluda, baja el brazo y se asoma al borde de la derecha ----------
+    const W = { el: get('higgsfield'), home: box, st: null, q: [], cur: null, arm: 0, wv: 0, lean: 0, tilt: 0, step: 0, nx: 0 };
+    if (W.el) {
+      W.r = rig(W.el, 400);
+      const A = document.querySelector('.hero-title .aw');
+      if (A) { const st = document.createElement('div'); st.className = 'npc-stand'; A.appendChild(st); st.appendChild(W.el); W.home = st; }
     }
+    const wstep = (d, to, e) => W.q.push({ d, to, e: e || E.io });
+    function wPlan() {                         // una "escena": saludo o asomarse, con pausas entre medias
+      if (Math.random() < .5 || W.first == null) {
+        W.first = 1;
+        wstep(.35, { arm: 1, tilt: -4 }, E.back);        // levanta el brazo
+        wstep(rnd(1.2, 1.9), { wv: 1 }, E.lin);          // saluda (la mano va y viene)
+        wstep(.4, { arm: 0, wv: 0, tilt: 0 }, E.io);     // baja el brazo
+        wstep(rnd(.6, 1.2), {});
+      }
+      wstep(.45, { lean: 1 }, E.io);                     // se asoma al acantilado de la derecha
+      wstep(rnd(1.2, 2.2), {});
+      if (Math.random() < .4) { wstep(.25, { lean: 1.25 }, E.out); wstep(rnd(.4, .8), {}); wstep(.2, { lean: 1 }); }   // un poco más... ¡uy!
+      wstep(.5, { lean: 0 }, E.io);                      // vuelve
+      wstep(rnd(1.5, 3.5), {});
+      if (Math.random() < .35) { wstep(.3, { tilt: -9 }); wstep(rnd(.6, 1.2), {}); wstep(.3, { tilt: 0 }); wstep(rnd(.8, 1.6), {}); }   // mira a la izquierda
+    }
+    function placeW() {}
     function walkTick(dt, now) {
       const m = W; if (!m.el || m.fall) return;
-      if (m.goal == null) { m.goal = rnd(0, 1); m.spd = rnd(.028, .055); }
-      m.t -= dt;
-      let v = 0;
-      if (m.mode === 'walk' || m.mode === 'sprint') {
-        const nd = m.goal > m.x ? 1 : -1;
-        if (nd !== m.dir) { m.dir = nd; m.hop = .14; }
-        v = m.mode === 'sprint' ? .22 : m.spd;
-        m.x += m.dir * v * dt;
-        if ((m.dir > 0 && m.x >= m.goal) || (m.dir < 0 && m.x <= m.goal)) {      // ha llegado: se queda quieto un rato
-          m.x = Math.max(0, Math.min(1, m.goal)); m.mode = 'idle'; m.t = rnd(.8, 3); m.look = rnd(.5, 1.3);
-        } else if (m.mode === 'walk') {
-          m.cool -= dt;
-          if (m.cool <= 0 && Math.random() < dt * .06) { m.mode = 'sprint'; m.t = rnd(.7, 1.1); }
-          else if (Math.random() < dt * .12) {               // cambia de idea: se para y quizá se da la vuelta
-            m.mode = 'idle'; m.t = rnd(.5, 1.6); m.look = 9;
-            m.goal = Math.random() < .6 ? (m.dir > 0 ? rnd(0, m.x) : rnd(m.x, 1)) : rnd(0, 1);
-          } else if (Math.random() < dt * .05) m.spd = rnd(.028, .055);
-        } else if (m.t <= 0) { m.mode = 'walk'; m.cool = rnd(14, 24); }
-      } else {
-        m.look -= dt;
-        if (m.look <= 0) { m.dir *= -1; m.hop = .14; m.look = rnd(.6, 1.4); }   // mira a un lado y a otro
-        if (m.t <= 0) {
-          m.mode = 'walk'; m.goal = rnd(0, 1);
-          if (Math.abs(m.goal - m.x) < .08) m.goal = m.x > .5 ? rnd(0, .4) : rnd(.6, 1);
-          m.spd = rnd(.028, .055);
-        }
+      if (!m.cur) {
+        const n = m.q.shift();
+        if (!n) { wPlan(); return; }
+        m.cur = n; n.t = 0; n.from = { arm: m.arm, wv: m.wv, lean: m.lean, tilt: m.tilt };
       }
-      placeW();
-      // ciclo de paso: cadera, rodilla, brazos y codos; rebote y aplastamiento del cuerpo
-      const wpx = D.wW, Wd = D.boxW - wpx;
-      m.ph += (v * Wd * dt) / (wpx * .42) * Math.PI;
-      const target = m.mode === 'sprint' ? 1.45 : (v ? 1 : 0);
-      m.amp = lerp(m.amp, target, 1 - Math.exp(-dt * 7));
-      const a = m.amp, s = Math.sin(m.ph), c = Math.cos(m.ph), r = m.r;
-      const breathe = (1 - Math.min(1, a)) * Math.sin(now / 420) * .02;
-      R(r.lt, -24 * a * s); R(r.rt, 24 * a * s);
-      R(r.ls, 40 * a * Math.max(0, c)); R(r.rs, 40 * a * Math.max(0, -c));
-      R(r.la, 22 * a * s); R(r.ra, -22 * a * s);
-      R(r.lf, -(6 + 30 * Math.max(0, -s)) * a); R(r.rf, -(6 + 30 * Math.max(0, s)) * a);
-      S(r.body, 1 + .03 * a * Math.abs(s), 1 - .05 * a * Math.abs(s) + breathe);
-      m.hop = Math.max(0, m.hop - dt);
-      const bob = 2.2 * a * Math.abs(s) - (m.hop > 0 ? Math.sin(m.hop / .14 * Math.PI) * 3 : 0);
-      r.svg.style.translate = '0 ' + bob.toFixed(2) + 'px';
-      r.svg.style.rotate = (m.dir * (m.mode === 'sprint' ? 9 : 3.5) * Math.min(1, a)).toFixed(2) + 'deg';
+      const c = m.cur; c.t += dt;
+      const k = c.e(Math.min(1, c.t / c.d));
+      for (const key in c.to) m[key] = lerp(c.from[key], c.to[key], k);
+      if (c.t >= c.d) m.cur = null;
+      const r = m.r, t = now / 1000, L = m.lean, Aup = m.arm;
+      const waving = c && c.to && 'wv' in c.to && c.to.wv === 1 ? 1 : 0;
+      // brazo derecho arriba saludando; el antebrazo va y viene
+      R(r.ra, -150 * Aup); R(r.rf, Aup * (-10 + (waving ? 28 * Math.sin(t * 15) : 0)));
+      R(r.la, 6 * Aup + 16 * L * Math.sin(t * 9) * (L > 1.1 ? 1 : 0) - 20 * L); R(r.lf, -10 * L);   // al asomarse, el otro brazo hace de contrapeso
+      // piernas: de pie; al asomarse la de atrás se estira y la de delante se flexiona un poco
+      R(r.lt, -6 * L); R(r.rt, 10 * L); R(r.ls, 4 * L); R(r.rs, -12 * L);
+      R(r.body, m.tilt + 14 * L + Math.sin(t * 1.6) * 1.2);
+      S(r.body, 1, 1 + (1 - Math.min(1, L)) * Math.sin(t * 2.4) * .02);
+      r.svg.style.rotate = (9 * L + Aup * -2).toFixed(2) + 'deg';
+      r.svg.style.translate = (3 * L).toFixed(2) + 'px ' + (-Math.abs(Math.sin(t * 7.5)) * 1.2 * Aup * waving).toFixed(2) + 'px';
     }
 
     // ---------- Magnific: se agarra a la pegatina, se asoma, mira y se esconde ----------
@@ -1376,7 +1368,7 @@
         n.el.classList.add('respawn');
         setTimeout(() => n.el.classList.remove('respawn'), 700);
       });
-      W.mode = 'walk'; W.goal = null;
+      W.q = []; W.cur = null; W.arm = W.wv = W.lean = W.tilt = 0;
       P.q = []; P.cur = null; measure();
       if (W.el) placeW();
     }
