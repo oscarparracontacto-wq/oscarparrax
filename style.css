@@ -2510,4 +2510,9 @@ body.iso-hi .ft-ver{color:rgba(13,12,11,.38);}
   .hud-doodle .dd-corners{stroke-width:1.8px;}
 }
 @media (prefers-reduced-motion:reduce){.hud-doodle,.camera-hud .hud-rec,.camera-hud .hud-timecode,.camera-hud .hud-focus,.camera-hud .hud-battery{filter:none;}}
-/* VERSION */:root{--ver:'164';}
+/* ===== CAMBIOS 171: animación articulada de los NPCs. Piernas con rodilla y brazos con codo; el código mueve cada articulación
+   (sustituye a las animaciones CSS de 165-167). Para volver atrás, borra este bloque y recupera el script y los SVG de v1.6.4. ===== */
+.npc svg,.npc .npc-leg,.npc .npc-arm{animation:none!important;}
+.npc-shin,.npc-fore,.npc-hand,.npc-body{transform-box:view-box;}
+.npc-peek .npc,.npc-peek .npc svg{transition:none!important;}
+/* VERSION */:root{--ver:'165';}
