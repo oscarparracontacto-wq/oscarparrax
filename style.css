@@ -2515,4 +2515,24 @@ body.iso-hi .ft-ver{color:rgba(13,12,11,.38);}
 .npc svg,.npc .npc-leg,.npc .npc-arm{animation:none!important;}
 .npc-shin,.npc-fore,.npc-hand,.npc-body{transform-box:view-box;}
 .npc-peek .npc,.npc-peek .npc svg{transition:none!important;}
-/* VERSION */:root{--ver:'165';}
+/* ===== CAMBIOS 172: ahorro de rendimiento del banner (se ve igual).
+   - Fuera de pantalla: se pausan todas sus animaciones.
+   - Enfoque que "respira": en ordenador va dentro del filtro de ondas (una sola pasada); en móvil es una copia desenfocada que aparece y desaparece.
+   - El temblor del HUD se calcula una sola vez para todo el HUD. ===== */
+html.hero-off .hero-banner *,html.hero-off .hero-banner *::before,html.hero-off .hero-banner *::after{animation-play-state:paused!important;}
+.hero-bg{animation:none;filter:none;}
+.hero-bg img.hero-bg-blur{display:none;}
+@media (max-width:760px){
+  .hero-bg{position:absolute;}
+  .hero-bg img{filter:url(#heroWave) grayscale(12%) sepia(6%) contrast(1.1) saturate(1.08) brightness(0.95) blur(.9px);}
+  .hero-bg img.hero-bg-blur{display:block;position:absolute;inset:0;filter:url(#heroWave) grayscale(12%) sepia(6%) contrast(1.1) saturate(1.08) brightness(0.95) blur(2.7px);
+    animation:heroSway 12s ease-in-out infinite,cineFocusO 12s ease-in-out infinite;}
+}
+@keyframes cineFocusO{0%,100%{opacity:0}22%{opacity:.78}40%{opacity:.17}63%{opacity:1}82%{opacity:.06}}
+.camera-hud{filter:url(#hudBoil);}
+.hud-doodle,.camera-hud .hud-rec,.camera-hud .hud-timecode,.camera-hud .hud-focus,.camera-hud .hud-battery{filter:none;}
+@media (prefers-reduced-motion:reduce){
+  .camera-hud{filter:none;}
+  .hero-bg img.hero-bg-blur{animation:none;opacity:.2;}
+}
+/* VERSION */:root{--ver:'166';}
