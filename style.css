@@ -2535,4 +2535,9 @@ html.hero-off .hero-banner *,html.hero-off .hero-banner *::before,html.hero-off 
   .camera-hud{filter:none;}
   .hero-bg img.hero-bg-blur{animation:none;opacity:.2;}
 }
-/* VERSION */:root{--ver:'166';}
+/* ===== CAMBIOS 173: en escritorio, nombre y pegatina del banner un pelín más pequeños (~10%). Para quitarlo, borra este bloque. ===== */
+@media (min-width:761px){
+  .hero-title{font-size:clamp(52px,9.9vw,153px);}
+  .hero-tagline{font-size:clamp(17px,2.07vw,31px);margin-bottom:14px;}
+}
+/* VERSION */:root{--ver:'167';}
