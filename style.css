@@ -2380,4 +2380,30 @@ body.iso-hi .ft-ver{color:rgba(13,12,11,.38);}
   .hero-overlay-content{transform:translateY(calc(var(--py,0px) - 50% - 21px));}
   .logo-ring{--ring-drop:50px;}
 }
-/* VERSION */:root{--ver:'161';}
+/* ===== CAMBIOS 165 (prueba): muñecos-NPC (Higgsfield, Claude, Magnific) andando por el borde de abajo del banner.
+   Para quitarlo, borra este bloque, el <div class="npc-walk"> y su <script> en index.html. ===== */
+.npc-walk{position:absolute;left:4%;right:4%;bottom:10px;height:40px;z-index:4;pointer-events:none;}
+.npc{position:absolute;left:0;bottom:0;width:44px;height:40px;will-change:translate;}
+.npc svg{width:100%;height:100%;overflow:visible;animation:npcBob .32s ease-in-out infinite alternate;}
+.npc.flip svg{scale:-1 1;}
+.npc-leg,.npc-arm{transform-box:view-box;}
+.npc-leg-l{animation:npcLeg .32s ease-in-out infinite alternate;}
+.npc-leg-r{animation:npcLeg .32s ease-in-out infinite alternate-reverse;}
+.npc-arm-l{animation:npcArm .32s ease-in-out infinite alternate-reverse;}
+.npc-arm-r{animation:npcArm .32s ease-in-out infinite alternate;}
+.npc.idle svg,.npc.idle .npc-leg,.npc.idle .npc-arm{animation-play-state:paused;}
+.npc.idle .npc-leg,.npc.idle .npc-arm{rotate:0deg;animation:none;}
+@keyframes npcLeg{from{rotate:-20deg;}to{rotate:20deg;}}
+@keyframes npcArm{from{rotate:-16deg;}to{rotate:16deg;}}
+@keyframes npcBob{from{translate:0 0;}to{translate:0 -2px;}}
+.npc[data-npc="claude"]{width:42px;}
+@media (max-width:760px){
+  .npc-walk{bottom:6px;height:25px;}
+  .npc{width:28px;height:25px;}
+  .npc[data-npc="claude"]{width:27px;}
+}
+/* Caída al vacío al hacer scroll y reaparición al volver arriba */
+.npc.falling{position:fixed;left:0;top:0;bottom:auto;z-index:60;pointer-events:none;}
+.npc.respawn{animation:npcRespawn .6s cubic-bezier(.3,1.6,.5,1) both;}
+@keyframes npcRespawn{from{opacity:0;scale:.3;}to{opacity:1;scale:1;}}
+/* VERSION */:root{--ver:'162';}

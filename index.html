@@ -8,7 +8,7 @@
 <!-- CAMBIOS 160: fuentes del banner (Syne + Instrument Serif cursiva) -->
 <!-- CAMBIOS 161: nombre en Londrina Solid y subtítulo como pegatina (la línea de arriba de Syne queda por si se vuelve atrás) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@1&family=Londrina+Solid:wght@900&display=swap">
-<link rel="stylesheet" href="style.css?v=161">
+<link rel="stylesheet" href="style.css?v=162">
 <script>
 /* Móvil — pantalla de inicio: primero solo el banner en el centro; al deslizar hacia arriba (o tocar) el banner sube, aparece la barra y todo lo demás.
    Para quitarlo: borrar este bloque, el <div class="splash-hint"> del final y el bloque "CAMBIOS 111" de style.css. */
@@ -150,6 +150,15 @@
   <div class="film-grain tv-static"></div>
   <div class="tv-scanlines"></div>
   <div class="pixel-aura" id="heroPixelAura"></div>
+  <!-- CAMBIOS 165 (prueba): tres muñecos con los logos de Higgsfield, Claude y Magnific que andan por el borde de abajo del banner, como NPCs -->
+  <div class="npc-walk" aria-hidden="true">
+    <div class="npc" data-npc="higgsfield"><svg viewBox="-190 150 380 345" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g class="npc-leg npc-leg-l" style="transform-origin:-40px 395px"><path d="M-40 395 L-40 470" stroke="#d4ff3a" stroke-width="14"/><ellipse cx="-30" cy="478" rx="26" ry="12" fill="#d4ff3a"/></g><g class="npc-leg npc-leg-r" style="transform-origin:40px 395px"><path d="M40 395 L40 470" stroke="#d4ff3a" stroke-width="14"/><ellipse cx="50" cy="478" rx="26" ry="12" fill="#d4ff3a"/></g><g class="npc-arm npc-arm-l" style="transform-origin:-104px 270px"><path d="M-104 270 Q-132 310 -134 358" stroke="#d4ff3a" stroke-width="14"/><circle cx="-134" cy="366" r="15" fill="#d4ff3a"/></g><g class="npc-arm npc-arm-r" style="transform-origin:104px 270px"><path d="M104 270 Q132 310 134 358" stroke="#d4ff3a" stroke-width="14"/><circle cx="134" cy="366" r="15" fill="#d4ff3a"/></g><g class="npc-body"><rect x="-110" y="170" width="220" height="230" rx="48" fill="#d4ff3a"/><path d="M-80 225 C-55 240 -40 215 -20 205 C0 195 20 205 10 225 C0 245 -55 265 -50 300 C-45 330 -10 320 15 290 C35 265 50 250 70 255 C95 262 90 300 75 330 C68 345 55 345 50 335" stroke="#1a1a1a" stroke-width="22"/></g></svg></div>
+    <div class="npc" data-npc="claude"><svg viewBox="-190 150 380 345" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g class="npc-leg npc-leg-l" style="transform-origin:-30px 380px"><path d="M-30 380 L-30 470" stroke="#d97757" stroke-width="14"/><ellipse cx="-20" cy="478" rx="26" ry="12" fill="#d97757"/></g><g class="npc-leg npc-leg-r" style="transform-origin:30px 380px"><path d="M30 380 L30 470" stroke="#d97757" stroke-width="14"/><ellipse cx="40" cy="478" rx="26" ry="12" fill="#d97757"/></g><g class="npc-arm npc-arm-l" style="transform-origin:-80px 300px"><path d="M-80 300 Q-108 340 -110 388" stroke="#d97757" stroke-width="14"/><circle cx="-110" cy="396" r="15" fill="#d97757"/></g><g class="npc-arm npc-arm-r" style="transform-origin:80px 300px"><path d="M80 300 Q108 340 110 388" stroke="#d97757" stroke-width="14"/><circle cx="110" cy="396" r="15" fill="#d97757"/></g><g class="npc-body"><g transform="translate(0 285)" fill="#d97757"><circle r="62"/><rect x="-15.0" y="-150" width="30" height="110" rx="15.0" transform="rotate(0)"/><rect x="-14.0" y="-140" width="28" height="100" rx="14.0" transform="rotate(30)"/><rect x="-16.0" y="-155" width="32" height="115" rx="16.0" transform="rotate(60)"/><rect x="-13.0" y="-135" width="26" height="95" rx="13.0" transform="rotate(90)"/><rect x="-15.0" y="-148" width="30" height="108" rx="15.0" transform="rotate(120)"/><rect x="-14.0" y="-138" width="28" height="98" rx="14.0" transform="rotate(150)"/><rect x="-15.0" y="-130" width="30" height="90" rx="15.0" transform="rotate(180)"/><rect x="-14.0" y="-142" width="28" height="102" rx="14.0" transform="rotate(210)"/><rect x="-16.0" y="-152" width="32" height="112" rx="16.0" transform="rotate(240)"/><rect x="-13.0" y="-136" width="26" height="96" rx="13.0" transform="rotate(270)"/><rect x="-15.0" y="-146" width="30" height="106" rx="15.0" transform="rotate(300)"/><rect x="-14.0" y="-140" width="28" height="100" rx="14.0" transform="rotate(330)"/></g></g></svg></div>
+    <div class="npc" data-npc="magnific"><svg viewBox="-190 150 380 345" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g class="npc-leg npc-leg-l" style="transform-origin:-99px 400px"><path d="M-99 400 L-99 470" stroke="#ffffff" stroke-width="14"/><ellipse cx="-89" cy="478" rx="26" ry="12" fill="#ffffff"/></g><g class="npc-leg npc-leg-r" style="transform-origin:99px 400px"><path d="M99 400 L99 470" stroke="#ffffff" stroke-width="14"/><ellipse cx="109" cy="478" rx="26" ry="12" fill="#ffffff"/></g><g class="npc-arm npc-arm-l" style="transform-origin:-100px 300px"><path d="M-100 300 Q-128 340 -130 388" stroke="#ffffff" stroke-width="14"/><circle cx="-130" cy="396" r="15" fill="#ffffff"/></g><g class="npc-arm npc-arm-r" style="transform-origin:100px 300px"><path d="M100 300 Q128 340 130 388" stroke="#ffffff" stroke-width="14"/><circle cx="130" cy="396" r="15" fill="#ffffff"/></g><g class="npc-body"><path d="M-80.6 212.2 L-35.6 212.2 L-0.4 278.2 L35.6 212.2 L80.6 212.2 L133.1 405 L65.6 405 L-0.4 318.8 L-65.6 405 L-133.1 405 Z" fill="#ffffff"/></g></svg></div>
+  </div>
   <div class="camera-hud">
     <div class="hud-frame"></div>
     <span class="hud-corner tl"></span>
@@ -361,7 +370,7 @@
     <p>© 2026 ÓSCAR PARRA</p>
     <p class="ft-legal">The projects shown belong to their respective clients and production companies.</p>
   </div>
-  <span class="ft-ver" id="verTag" data-v="161" aria-hidden="true">v1.6.1</span>
+  <span class="ft-ver" id="verTag" data-v="162" aria-hidden="true">v1.6.2</span>
   <script>(function(){var t=document.getElementById("verTag");if(!t)return;var c=getComputedStyle(document.documentElement).getPropertyValue("--ver").replace(/[^0-9]/g,"");if(c!==t.getAttribute("data-v")){t.textContent+=" · style.css antiguo";t.style.color="#ffe600";}})();</script>
 </footer>
 
@@ -1117,5 +1126,81 @@
 </script>
 <div class="splash-fx" aria-hidden="true"></div>
 <div class="splash-hint" aria-hidden="true"><i></i><span>Swipe up</span></div>
+<script>
+  // CAMBIOS 165 (prueba): los muñecos pasean por el borde de abajo del banner. Cada uno va a su ritmo, a veces se para y se da la vuelta.
+  (() => {
+    const box = document.querySelector('.npc-walk');
+    if (!box) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const npcs = Array.from(box.querySelectorAll('.npc')).map((el, i) => ({
+      el, x: 0.15 + i * 0.3, dir: i % 2 ? -1 : 1, speed: 0.035 + Math.random() * 0.02, pause: 0
+    }));
+    let last = performance.now();
+    function place(n) {
+      const W = box.clientWidth - n.el.offsetWidth;
+      n.el.style.translate = (n.x * W) + 'px 0';
+      n.el.classList.toggle('flip', n.dir < 0);
+    }
+    function tick(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      npcs.forEach((n) => {
+        if (n.fall) return;
+        if (n.pause > 0) { n.pause -= dt; if (n.pause <= 0) { n.el.classList.remove('idle'); if (Math.random() < 0.5) n.dir *= -1; } }
+        else {
+          n.x += n.dir * n.speed * dt;
+          if (n.x > 1) { n.x = 1; n.dir = -1; } else if (n.x < 0) { n.x = 0; n.dir = 1; }
+          if (Math.random() < dt * 0.12) { n.pause = 1 + Math.random() * 2.5; n.el.classList.add('idle'); }
+        }
+        place(n);
+      });
+      fallTick(dt);
+      requestAnimationFrame(tick);
+    }
+    // Al hacer scroll y salir el banner de pantalla, se caen hacia abajo al vacío. Al volver arriba, reaparecen.
+    const banner = box.closest('.hero-banner');
+    let fallen = false;
+    function drop() {
+      fallen = true;
+      npcs.forEach((n, i) => {
+        const r = n.el.getBoundingClientRect();
+        n.fall = { x: r.left, y: r.top, vx: (Math.random() - 0.5) * 120, vy: -160 - Math.random() * 120 - i * 30, rot: 0, vr: (Math.random() < 0.5 ? -1 : 1) * (200 + Math.random() * 260) };
+        n.el.classList.add('falling', 'idle');
+        n.el.style.width = r.width + 'px'; n.el.style.height = r.height + 'px';
+        document.body.appendChild(n.el);
+      });
+    }
+    function fallTick(dt) {
+      npcs.forEach((n) => {
+        const f = n.fall; if (!f || f.done) return;
+        f.vy += 1500 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt;
+        n.el.style.translate = f.x + 'px ' + f.y + 'px';
+        n.el.style.rotate = f.rot + 'deg';
+        if (f.y > innerHeight + 40) { f.done = true; n.el.style.visibility = 'hidden'; }
+      });
+    }
+    function respawn() {
+      fallen = false;
+      npcs.forEach((n) => {
+        n.fall = null;
+        n.el.classList.remove('falling', 'idle');
+        n.el.style.cssText = '';
+        box.appendChild(n.el);
+        n.el.classList.add('respawn');
+        setTimeout(() => n.el.classList.remove('respawn'), 700);
+        place(n);
+      });
+    }
+    function onScroll() {
+      if (!banner || reduce) return;
+      const b = banner.getBoundingClientRect();
+      if (!fallen && b.bottom < 60) drop();
+      else if (fallen && b.top > -b.height * 0.25 && npcs.every((n) => !n.fall || n.fall.done)) respawn();
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    npcs.forEach(place);
+    if (reduce) { npcs.forEach((n) => n.el.classList.add('idle')); return; }
+    requestAnimationFrame(tick);
+  })();
+</script>
 </body>
 </html>
