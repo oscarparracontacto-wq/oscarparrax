@@ -2341,4 +2341,43 @@ body.iso-hi .ft-ver{color:rgba(13,12,11,.38);}
 .hero-title .aw{width:1.139em;height:0.64em;}
 .hero-title .aw .px{width:1.76em;height:0.64em;}
 .hero-title .aw .px .pxi{font-family:'Syne','Archivo Black',sans-serif;font-weight:800;left:1.664em;top:0.24em;transform:translateX(calc((var(--p,0) - 1) * 1.5em));}
-/* VERSION */:root{--ver:'160';}
+/* ===== CAMBIOS 161: nombre en Londrina Solid y subtítulo como pegatina verde de papel (textura y bordes rotos), plana y algo torcida.
+   Para quitarlo, borra este bloque (vuelve a Syne + Instrument Serif de CAMBIOS 160) y en index.html vuelve a A_PNG_SYNE / A_MASK_SYNE. ===== */
+.hero-title{font-family:'Londrina Solid','Archivo Black',sans-serif;font-weight:900;letter-spacing:.01em;font-size:clamp(44px,7.6vw,112px);}
+.hero-tagline{display:table;margin:0 auto 12px;font-family:'Londrina Solid','Archivo Black',sans-serif;font-style:normal;font-weight:900;
+  font-size:clamp(16px,1.75vw,25px);letter-spacing:.05em;word-spacing:.25em;text-transform:uppercase;color:#000;
+  background-color:#a3ff12;background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAnIGhlaWdodD0nMTIwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Jy45JyBudW1PY3RhdmVzPScyJy8+PGZlQ29sb3JNYXRyaXggdmFsdWVzPScwIDAgMCAwIDAgIDAgMCAwIDAgMCAgMCAwIDAgMCAwICAwIDAgMCAuMTggMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMjAnIGhlaWdodD0nMTIwJyBmaWx0ZXI9J3VybCgjbiknLz48L3N2Zz4=);
+  padding:.32em .8em .22em;transform:rotate(-1.5deg);transform-style:flat;
+  clip-path:polygon(0 4%,22% 0,51% 6%,78% 0,100% 5%,99% 95%,74% 100%,48% 93%,24% 100%,1% 96%);}
+.hero-tagline .ch,.hero-tagline .w{transform:none!important;}
+.hero-tagline .w + .w{margin-left:.32em;}
+.hero-title .aw .px .pxi{font-family:'Londrina Solid','Archivo Black',sans-serif;font-weight:900;}
+@media (max-width:760px){
+  .hero-title{font-size:clamp(26px,8.2vw,44px);}
+  .hero-tagline{font-size:11px;margin-bottom:7px;}
+}
+/* A final de "Parra" (imagen en Londrina, 0.4615em x 0.721em) y la X escondida detrás */
+.hero-title .aw{width:0.4615em;height:0.721em;}
+.hero-title .aw .px{width:1.0815em;height:0.721em;}
+.hero-title .aw .px .pxi{left:0.70em;top:0.308em;transform:translateX(calc((var(--p,0) - 1) * 1.136em));}
+/* ===== CAMBIOS 162: nombre y pegatina del banner más grandes (había demasiado aire). Para quitarlo, borra este bloque. ===== */
+.hero-title{font-size:clamp(56px,11vw,170px);}
+.hero-tagline{font-size:clamp(18px,2.3vw,34px);margin-bottom:16px;}
+@media (max-width:760px){
+  .hero-title{font-size:clamp(34px,13vw,60px);}
+  .hero-tagline{font-size:14px;margin-bottom:9px;}
+}
+/* ===== CAMBIOS 163: banner con "ondas vivas" (la imagen ondula despacio, como a través del agua). Solo en ordenador: en móvil este filtro animado
+   gasta mucha batería, así que allí sigue la onda fija de antes. Para quitarlo, borra este bloque (el filtro #heroOndas de index.html puede quedarse). ===== */
+@media (min-width:761px){
+  .hero-bg img{filter:url(#heroOndas) grayscale(12%) sepia(6%) contrast(1.1) saturate(1.08) brightness(0.95);}
+}
+/* ===== CAMBIOS 164: pegatina + nombre + carrusel de logos centrados como conjunto en el banner (sobraba aire abajo: ~60px en ordenador, ~10px en móvil).
+   Todo baja lo mismo: 30px en ordenador y 6px en móvil. Para quitarlo, borra este bloque. ===== */
+.hero-overlay-content{transform:translateY(calc(var(--py,0px) - 50% - 16px));}
+.logo-ring{--ring-drop:calc(clamp(64px,9vh,86px) + 30px);}
+@media (max-width:760px){
+  .hero-overlay-content{transform:translateY(calc(var(--py,0px) - 50% - 21px));}
+  .logo-ring{--ring-drop:50px;}
+}
+/* VERSION */:root{--ver:'161';}
