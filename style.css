@@ -2592,4 +2592,13 @@ html.hero-off .hero-banner *,html.hero-off .hero-banner *::before,html.hero-off 
 }
 @media (max-width:359px){ .ab-title{font-size:17px;} }
 @media (prefers-reduced-motion:reduce){ .ab-kick::after{animation:none;} .ab-scr.is-on .ab-det,.ab-scr.is-on .ab-tag{animation:none;} }
-/* VERSION */:root{--ver:'169';}
+/* ===== CAMBIOS 176: About menos alto en ordenador: foto cuadrada (recortada por arriba y abajo) y menos aire. Para quitarlo, borra este bloque. ===== */
+@media (min-width:861px){
+  .ab-scr{--ps:clamp(250px,36vh,340px);}
+  .ab-photo{width:var(--ps);}
+  .ab-frame{height:var(--ps);}
+  .ab-frame img{object-position:50% 22%;}
+  .ab-wrap{padding:clamp(24px,3.6vh,36px) clamp(24px,5vw,80px);}
+  .ab-det{left:30%;top:14%;width:42%;height:55%;}
+}
+/* VERSION */:root{--ver:'171';}
