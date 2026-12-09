@@ -2606,4 +2606,7 @@ html.hero-off .hero-banner *,html.hero-off .hero-banner *::before,html.hero-off 
 .ab-det em{top:auto;bottom:5px;right:6px;}
 @media (min-width:861px){ .ab-det{left:24%;top:27%;width:58%;height:60%;} }
 @media (max-width:760px){ .ab-det{left:19%;top:24%;width:61%;height:42%;} }
-/* VERSION */:root{--ver:'173';}
+/* ===== CAMBIOS 180: CaixaBank sin el still de la luna. Con 5 stills, el último ocupa todo el ancho (panorámico) para no dejar un hueco. Para quitarlo, borra este bloque. ===== */
+.es-stills.es-odd > figure:last-of-type{grid-column:1 / -1;aspect-ratio:32/9;}
+@media (max-width:760px){ .es-stills.es-odd > figure:last-of-type{aspect-ratio:16/9;} }
+/* VERSION */:root{--ver:'174';}
