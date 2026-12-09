@@ -8,7 +8,7 @@
 <!-- CAMBIOS 160: fuentes del banner (Syne + Instrument Serif cursiva) -->
 <!-- CAMBIOS 161: nombre en Londrina Solid y subtítulo como pegatina (la línea de arriba de Syne queda por si se vuelve atrás) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Instrument+Serif:ital@1&family=Londrina+Solid:wght@900&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=172">
+<link rel="stylesheet" href="style.css?v=173">
 <script>
 /* Móvil — pantalla de inicio: primero solo el banner en el centro; al deslizar hacia arriba (o tocar) el banner sube, aparece la barra y todo lo demás.
    Para quitarlo: borrar este bloque, el <div class="splash-hint"> del final y el bloque "CAMBIOS 111" de style.css. */
@@ -389,7 +389,7 @@
     <p>© 2026 ÓSCAR PARRA</p>
     <p class="ft-legal">The projects shown belong to their respective clients and production companies.</p>
   </div>
-  <span class="ft-ver" id="verTag" data-v="172" aria-hidden="true">v1.7.2</span>
+  <span class="ft-ver" id="verTag" data-v="173" aria-hidden="true">v1.7.3</span>
   <script>(function(){var t=document.getElementById("verTag");if(!t)return;var c=getComputedStyle(document.documentElement).getPropertyValue("--ver").replace(/[^0-9]/g,"");if(c!==t.getAttribute("data-v")){t.textContent+=" · style.css antiguo";t.style.color="#ffe600";}})();</script>
 </footer>
 
@@ -1382,6 +1382,7 @@
         flail(n.r, now / 1000, f.k);
         if (f.y > innerHeight + 40) { f.done = true; n.el.style.visibility = 'hidden'; }
       });
+      if (npcs.every((n) => !n.fall || n.fall.done)) onScroll();   // CAMBIOS 179: si ya has vuelto arriba mientras caían, reaparecen sin esperar a otro scroll
     }
     function respawn() {
       fallen = false;
@@ -1399,6 +1400,7 @@
     }
     function onScroll() {
       if (!banner || reduce) return;
+      if (banner.classList.contains('is-about')) return;   // CAMBIOS 179: con About abierto los muñecos no están a la vista, así que no se caen
       const b = banner.getBoundingClientRect();
       if (!fallen && b.bottom < 60) drop();
       else if (fallen && b.top > -b.height * .25 && npcs.every((n) => !n.fall || n.fall.done)) respawn();
