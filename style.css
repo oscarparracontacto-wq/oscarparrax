@@ -2609,4 +2609,8 @@ html.hero-off .hero-banner *,html.hero-off .hero-banner *::before,html.hero-off 
 /* ===== CAMBIOS 180: CaixaBank sin el still de la luna. Con 5 stills, el último ocupa todo el ancho (panorámico) para no dejar un hueco. Para quitarlo, borra este bloque. ===== */
 .es-stills.es-odd > figure:last-of-type{grid-column:1 / -1;aspect-ratio:32/9;}
 @media (max-width:760px){ .es-stills.es-odd > figure:last-of-type{aspect-ratio:16/9;} }
-/* VERSION */:root{--ver:'176';}
+/* ===== CAMBIOS 181: botón All / AI con la letra del banner (Londrina), marco verde y pastilla verde en el activo. Para quitarlo, borra este bloque. ===== */
+.view-filter{border-color:rgba(163,255,18,.45);}
+.view-filter-btn{font:900 16px/1 'Londrina Solid','Archivo Black',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 16px 4px;}
+@media (max-width:760px){ .view-filter-btn{font-size:14px;padding:5px 12px 3px;} }
+/* VERSION */:root{--ver:'177';}
