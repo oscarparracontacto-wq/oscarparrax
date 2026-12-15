@@ -2613,4 +2613,4 @@ html.hero-off .hero-banner *,html.hero-off .hero-banner *::before,html.hero-off 
 .view-filter{border-color:rgba(163,255,18,.45);}
 .view-filter-btn{font:900 16px/1 'Londrina Solid','Archivo Black',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 16px 4px;}
 @media (max-width:760px){ .view-filter-btn{font-size:14px;padding:5px 12px 3px;} }
-/* VERSION */:root{--ver:'188';}
+/* VERSION */:root{--ver:'189';}
