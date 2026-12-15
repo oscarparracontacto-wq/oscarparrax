@@ -2613,4 +2613,13 @@ html.hero-off .hero-banner *,html.hero-off .hero-banner *::before,html.hero-off 
 .view-filter{border-color:rgba(163,255,18,.45);}
 .view-filter-btn{font:900 16px/1 'Londrina Solid','Archivo Black',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:6px 16px 4px;}
 @media (max-width:760px){ .view-filter-btn{font-size:14px;padding:5px 12px 3px;} }
-/* VERSION */:root{--ver:'191';}
+/* CAMBIOS 192: desplegable de Work más compacto y, si no cabe en la pantalla, se desliza por dentro */
+.nav-sub-in{min-width:0;padding:4px;gap:0;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:rgba(163,255,18,.6) transparent;}
+.nav-sub-in::-webkit-scrollbar{width:4px;}
+.nav-sub-in::-webkit-scrollbar-thumb{background:rgba(163,255,18,.6);border-radius:2px;}
+header nav .nav-sub-in a{padding:7px 12px;font-size:11px;letter-spacing:.1em;}
+@media (max-width:760px){
+  .nav-sub-in{min-width:0;}
+  header nav .nav-sub-in a{padding:6px 10px;font-size:10.5px;}
+}
+/* VERSION */:root{--ver:'192';}
