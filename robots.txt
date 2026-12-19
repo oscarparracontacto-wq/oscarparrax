@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /work/premios-esland.ANTERIOR-cambios58.html
+
+Sitemap: https://oscarparrax.com/sitemap.xml
