@@ -2625,4 +2625,4 @@ header nav .nav-sub-in a{padding:7px 12px;font-size:11px;letter-spacing:.1em;}
 /* CAMBIOS 194: línea de presentación en el footer (SEO), discreta como el aviso legal */
 footer .ft-bio{font-size:11px;opacity:.75;letter-spacing:.02em;margin-top:4px;}
 @media (max-width:760px){footer .ft-bio{padding:0 22px;line-height:1.5;}}
-/* VERSION */:root{--ver:'194';}
+/* VERSION */:root{--ver:'195';}
